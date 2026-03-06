@@ -1,0 +1,145 @@
+{{ define "main" }}
+<div class="container mx-auto px-4 py-8 mb-12 flex-1">
+    <h1 class="text-4xl font-bold text-center mb-12">{{ .Title }}</h1>
+    <div class="!max-w-none">
+        {{ .Content }}
+    </div>
+</div>
+
+<!-- FAQPage Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What payment methods do you accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We accept all major credit cards and bank transfers. All payments are processed securely. We'll work with you on payment schedules for higher-tier plans."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What services are available today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Skylantix currently offers Nextcloud Personal and Immich Photo Backup, with dedicated Nextcloud tiers and Bitwarden coming soon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I need something custom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That's what we do! If you have specific requirements or want to host software not mentioned here, just contact us. We handle any self-hosted software you want to run but don't want to manage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my data hosted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All infrastructure is in Orange County, California. Your data stays in California, not scattered across Amazon's datacenters. We use Cloudflare for security and DDoS protection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kind of support do I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Support is handled directly over email. You'll talk to a real human, not a ticket maze or chatbot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I upgrade or downgrade my plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely! Plans are flexible. Contact us and we'll adjust your hosting to match your needs. No long-term contracts or lock-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer refunds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Skylantix offers a 14-day money-back guarantee on initial signup."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Product/Service Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "Product",
+      "position": 1,
+      "name": "Nextcloud Personal",
+      "description": "Privacy-first Nextcloud hosting with 200 GB of storage and California-based infrastructure",
+      "brand": {
+        "@type": "Brand",
+        "name": "Skylantix"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "priceCurrency": "USD",
+        "price": "12.00",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "12.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M"
+        },
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Product",
+      "position": 2,
+      "name": "Immich Photo Backup",
+      "description": "Private photo and video backup with 200 GB of storage on owner-managed California infrastructure",
+      "brand": {
+        "@type": "Brand",
+        "name": "Skylantix"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "priceCurrency": "USD",
+        "price": "7.00",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "7.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M"
+        },
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Product",
+      "position": 3,
+      "name": "Nextcloud Dedicated",
+      "description": "Upcoming 500 GB self-managed Nextcloud instance on Skylantix hardware",
+      "brand": {
+        "@type": "Brand",
+        "name": "Skylantix"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "availability": "https://schema.org/PreOrder"
+      }
+    }
+  ]
+}
+</script>
+{{ end }}

@@ -1,0 +1,22 @@
+# Hugo build outputs
+public/
+src/public/
+src/resources/
+
+# Hugo cache
+src/.hugo_build.lock
+
+# Node
+src/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+NEW_SUMMARY.md
+SUMMARY.md
+
+*.swp
+*.swo
+*~
+.gitmodules.old

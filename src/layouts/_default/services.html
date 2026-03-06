@@ -1,0 +1,148 @@
+{{ define "main" }}
+<div class="w-full">
+    {{ .Content }}
+</div>
+
+<!-- Product/Service Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "Product",
+      "position": 1,
+      "name": "Nextcloud Personal",
+      "description": "Privacy-first Nextcloud hosting with 200 GB of storage, collaboration features, and California-based infrastructure.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Skylantix"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "priceCurrency": "USD",
+        "price": "12.00",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "12.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M"
+        },
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Product",
+      "position": 2,
+      "name": "Immich Photo Backup",
+      "description": "Private photo and video backup with 200 GB of storage on owner-managed California infrastructure.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Skylantix"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "priceCurrency": "USD",
+        "price": "7.00",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "7.00",
+          "priceCurrency": "USD",
+          "billingDuration": "P1M"
+        },
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Product",
+      "position": 3,
+      "name": "Nextcloud Dedicated",
+      "description": "Upcoming self-managed 500 GB Nextcloud instance on Skylantix hardware.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Skylantix"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "availability": "https://schema.org/PreOrder"
+      }
+    },
+    {
+      "@type": "Product",
+      "position": 4,
+      "name": "Nextcloud Managed",
+      "description": "Upcoming private managed 500 GB Nextcloud instance for families and small teams.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Skylantix"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ .Permalink }}",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Service Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Privacy-First Cloud Hosting",
+  "provider": {
+    "@type": "Organization",
+    "name": "Skylantix",
+    "url": "{{ .Site.BaseURL }}"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Skylantix Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Nextcloud Personal",
+          "description": "Managed Nextcloud hosting"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Immich Photo Backup",
+          "description": "Private photo and video backup"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Nextcloud Dedicated",
+          "description": "Upcoming self-managed Nextcloud instance"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Nextcloud Managed",
+          "description": "Upcoming managed Nextcloud instance"
+        }
+      }
+    ]
+  }
+}
+</script>
+{{ end }}
