@@ -36,7 +36,7 @@ We own our hardware. We manage it professionally. We operate transparently. You 
 - We handle all updates, backups, monitoring, and security
 - File and disk encryption, Nextcloud Talk, all Nextcloud features
 
-**Immich Photo Backup** (200 GB) - Fully managed ($7/month or $70/year):
+**Immich Photo Backup** (200 GiB) - Fully managed ($7/month or $70/year):
 - Automatic photo and video backup
 - Private facial recognition and scene detection
 - California-based hosting on owner-managed hardware

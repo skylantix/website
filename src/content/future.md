@@ -88,7 +88,7 @@ layout: "company"
                 <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border-2 border-purple-200">
                     <h3 class="text-xl font-bold text-purple-900 mb-3">Storage Upgrades</h3>
                     <p class="text-gray-700 text-sm">
-                        Optional add-on storage beyond the 200 GB base plans for Nextcloud Personal and Immich Photo Backup.
+                        Optional add-on storage beyond the 200 GB base plan for Nextcloud Personal and the 200 GiB base plan for Immich Photo Backup.
                     </p>
                 </div>
 

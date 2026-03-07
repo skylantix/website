@@ -8,7 +8,7 @@ services:
     container_name: skylantix-website
     restart: unless-stopped
     ports:
-      - "1112:80"
+      - "80:80"
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
 #    networks:

@@ -208,7 +208,7 @@ aliases:
                 </li>
                 <li class="flex items-start">
                     <span class="mr-3 text-blue-600">✓</span>
-                    <span><strong>Immich Photo Backup</strong> (200 GB): Private photo and video backup with facial recognition and scene detection</span>
+                    <span><strong>Immich Photo Backup</strong> (200 GiB): Private photo and video backup with facial recognition and scene detection</span>
                 </li>
                 <li class="flex items-start">
                     <span class="mr-3 text-blue-600">✓</span>

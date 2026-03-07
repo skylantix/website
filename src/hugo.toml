@@ -99,7 +99,6 @@ paginatePath = "page"
       [params.header.buttons.login]
         text = "Login"
         url = "https://dash.skylantix.com"
-        target = "_blank"
 
       # Get Started button
       [params.header.buttons.getStarted]
@@ -212,7 +211,7 @@ paginatePath = "page"
 [menu]
   [[menu.main]]
     name = "What You Get"
-    url = "/get-started"
+    url = "/what-you-get"
     weight = 1
   [[menu.main]]
     name = "Why Choose Us"

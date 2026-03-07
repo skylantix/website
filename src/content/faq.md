@@ -29,7 +29,7 @@ Skylantix is privacy-first cloud hosting on owner-managed California infrastruct
 - **Student Nextcloud Personal:** $9/month for 3 years
 - **Immich Photo Backup:** $7/month or $70/year
 - **Nextcloud extra storage (+300 GB):** $6/month or $60/year
-- **Immich extra storage (+300 GB):** $4/month or $40/year
+- **Immich extra storage (+300 GiB):** $4/month or $40/year
 
 ### Is there a free trial?
 
@@ -77,7 +77,7 @@ Email `hello@skylantix.com` once with proof of enrollment from your school email
 ### How much storage do I get?
 
 - **Nextcloud Personal:** 200 GB base, 500 GB with add-on
-- **Immich Photo Backup:** 200 GB base, 500 GB with add-on
+- **Immich Photo Backup:** 200 GiB base, 500 GiB with add-on
 - **Nextcloud Dedicated / Managed:** planned at 500 GB
 
 ### Can I get more storage?

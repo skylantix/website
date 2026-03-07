@@ -69,7 +69,7 @@ This isn't privacy theater. It's not marketing spin. It's infrastructure designe
 **Current services** with privacy-first features:
 
 - **Nextcloud Personal** (200 GB): Fully managed Nextcloud with file and disk encryption
-- **Immich Photo Backup** (200 GB): Private photo and video backup on California-based infrastructure
+- **Immich Photo Backup** (200 GiB): Private photo and video backup on California-based infrastructure
 
 **Current roadmap:**
 - Nextcloud Dedicated

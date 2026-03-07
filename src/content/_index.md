@@ -41,86 +41,93 @@ description: "Privacy-first cloud hosting for Nextcloud and Immich. California-b
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2 class="text-2xl sm:text-3xl font-bold text-center mb-3 md:mb-4">Choose Your Service</h2>
     <p class="text-lg sm:text-xl text-gray-600 text-center mb-8 md:mb-12">Start with privacy-first file sync or private photo backup, then add more as Skylantix grows.</p>
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        
-        <!-- Nextcloud Personal -->
-        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl shadow-lg border-2 border-blue-300 hover:shadow-xl hover:scale-105 transition-all duration-300">
-            <div class="text-center mb-6">
-                <h3 class="text-2xl font-bold text-blue-900 mb-2">Nextcloud Personal</h3>
-                <p class="text-gray-600 text-sm mb-4">For a single user</p>
-                <div class="text-4xl font-bold text-blue-600">$12<span class="text-xl">/mo</span></div>
-                <p class="text-sm text-gray-600 mt-1">or $120/year</p>
+    <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Nextcloud Personal -->
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl shadow-lg border-2 border-blue-300 hover:shadow-xl hover:scale-105 transition-all duration-300">
+                <div class="text-center mb-6">
+                    <div class="inline-block bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">STUDENT DISCOUNT AVAILABLE</div>
+                    <h3 class="text-2xl font-bold text-blue-900 mb-2">Nextcloud Personal</h3>
+                    <p class="text-gray-600 text-sm mb-4">For a single user</p>
+                    <div class="text-4xl font-bold text-blue-600">$12<span class="text-xl">/mo</span></div>
+                    <p class="text-sm text-gray-600 mt-1">or $120/year</p>
+                </div>
+                <ul class="space-y-3 text-sm text-gray-700 mb-6">
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>200 GB</strong> storage</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Expandable to 500 GB</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Fully managed</strong> by us</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>File & disk encryption</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Nextcloud Talk</strong> video calls</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Nextcloud Office</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Curated apps</strong> selection</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span>All Nextcloud features</span></li>
+                </ul>
+                <p class="text-xs text-gray-500 italic text-center">Like Google Drive, but privacy-first</p>
             </div>
-            <ul class="space-y-3 text-sm text-gray-700 mb-6">
-                <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>200 GB</strong> storage</span></li>
-                <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Fully managed</strong> by us</span></li>
-                <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>File & disk encryption</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Nextcloud Talk</strong> video calls</span></li>
-                <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Nextcloud Office</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span><strong>Curated apps</strong> selection</span></li>
-                <li class="flex items-start"><span class="mr-2 text-blue-600">✓</span><span>All Nextcloud features</span></li>
-            </ul>
-            <p class="text-xs text-gray-500 italic text-center">Like Google Drive, but privacy-first</p>
+
+            <!-- Dedicated Tier -->
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl shadow-lg border-2 border-purple-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
+                <div class="text-center mb-6">
+                    <div class="inline-block bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">COMING SOON</div>
+                    <h3 class="text-2xl font-bold text-purple-900 mb-2">Nextcloud Dedicated</h3>
+                    <p class="text-gray-600 text-sm mb-4">For hands-on users</p>
+                </div>
+                <ul class="space-y-3 text-sm text-gray-700 mb-6">
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>500 GB</strong> storage</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>You manage</strong> after setup</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>Your own instance</strong> on our hardware</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>100 users max</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>End-to-end encryption</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>Nextcloud Talk</strong> video calls</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>Install any apps</strong> you want</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span>Full control over config</span></li>
+                </ul>
+                <p class="text-xs text-gray-500 italic text-center">Built for users who want more control</p>
+            </div>
+
+            <!-- Managed Tier -->
+            <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl shadow-lg border-2 border-green-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
+                <div class="text-center mb-6">
+                    <div class="inline-block bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">COMING SOON</div>
+                    <h3 class="text-2xl font-bold text-green-900 mb-2">Nextcloud Managed</h3>
+                    <p class="text-gray-600 text-sm mb-4">For families and small teams</p>
+                </div>
+                <ul class="space-y-3 text-sm text-gray-700 mb-6">
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>500 GB</strong> storage</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Fully managed</strong> by us</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Dedicated instance</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>100 users max</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>End-to-end encryption</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Nextcloud Talk</strong> video calls</span></li>
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Install any apps</strong></span></li>
+                    <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span>Maintenance and updates included</span></li>
+                </ul>
+                <p class="text-xs text-gray-500 italic text-center">Private Nextcloud without the admin burden</p>
+            </div>
         </div>
 
         <!-- Immich -->
-        <div class="bg-gradient-to-br from-emerald-50 to-lime-100 p-8 rounded-2xl shadow-lg border-2 border-emerald-300 hover:shadow-xl hover:scale-105 transition-all duration-300">
-            <div class="text-center mb-6">
-                <h3 class="text-2xl font-bold text-emerald-900 mb-2">Immich Photo Backup</h3>
-                <p class="text-gray-600 text-sm mb-4">Private Google Photos alternative</p>
-                <div class="text-4xl font-bold text-emerald-600">$7<span class="text-xl">/mo</span></div>
-                <p class="text-sm text-gray-600 mt-1">or $70/year</p>
+        <div class="bg-gradient-to-br from-emerald-50 to-lime-100 p-8 rounded-2xl shadow-lg border-2 border-emerald-300 hover:shadow-xl hover:scale-105 transition-all duration-300 xl:max-w-none">
+            <div class="flex flex-col xl:flex-row xl:items-start xl:justify-between xl:gap-10">
+                <div class="text-center xl:text-left mb-6 xl:mb-0 xl:w-1/3">
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-2">Immich Photo Backup</h3>
+                    <p class="text-gray-600 text-sm mb-4">Private Google Photos alternative</p>
+                    <div class="text-4xl font-bold text-emerald-600">$7<span class="text-xl">/mo</span></div>
+                    <p class="text-sm text-gray-600 mt-1">or $70/year</p>
+                </div>
+                <div class="xl:flex-1">
+                    <ul class="space-y-3 text-sm text-gray-700 mb-6 xl:grid xl:grid-cols-2 xl:gap-x-8 xl:gap-y-3 xl:space-y-0">
+                        <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>200 GiB</strong> base storage</span></li>
+                        <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>Expandable to 500 GiB</strong></span></li>
+                        <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>Automatic photo and video backup</strong></span></li>
+                        <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>Private facial recognition</strong></span></li>
+                        <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>Scene detection</strong></span></li>
+                        <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>California-based hosting</strong></span></li>
+                    </ul>
+                    <p class="text-xs text-gray-500 italic text-center xl:text-left">Your photos, without the tracking</p>
+                </div>
             </div>
-            <ul class="space-y-3 text-sm text-gray-700 mb-6">
-                <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>200 GB</strong> base storage</span></li>
-                <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>Automatic photo and video backup</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>Private facial recognition</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>Scene detection</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-emerald-600">✓</span><span><strong>California-based hosting</strong></span></li>
-            </ul>
-            <p class="text-xs text-gray-500 italic text-center">Your photos, without the tracking</p>
         </div>
-
-        <!-- Dedicated Tier -->
-        <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl shadow-lg border-2 border-purple-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
-            <div class="text-center mb-6">
-                <div class="inline-block bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">COMING SOON</div>
-                <h3 class="text-2xl font-bold text-purple-900 mb-2">Nextcloud Dedicated</h3>
-                <p class="text-gray-600 text-sm mb-4">For hands-on users</p>
-            </div>
-            <ul class="space-y-3 text-sm text-gray-700 mb-6">
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>500 GB</strong> storage</span></li>
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>You manage</strong> after setup</span></li>
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>Your own instance</strong> on our hardware</span></li>
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>100 users max</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>End-to-end encryption</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>Nextcloud Talk</strong> video calls</span></li>
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span><strong>Install any apps</strong> you want</span></li>
-                <li class="flex items-start"><span class="mr-2 text-purple-600">✓</span><span>Full control over config</span></li>
-            </ul>
-            <p class="text-xs text-gray-500 italic text-center">Built for users who want more control</p>
-        </div>
-
-        <!-- Managed Tier -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl shadow-lg border-2 border-green-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
-            <div class="text-center mb-6">
-                <div class="inline-block bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">COMING SOON</div>
-                <h3 class="text-2xl font-bold text-green-900 mb-2">Nextcloud Managed</h3>
-                <p class="text-gray-600 text-sm mb-4">For families and small teams</p>
-            </div>
-            <ul class="space-y-3 text-sm text-gray-700 mb-6">
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>500 GB</strong> storage</span></li>
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Fully managed</strong> by us</span></li>
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Dedicated instance</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>100 users max</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>End-to-end encryption</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Nextcloud Talk</strong> video calls</span></li>
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span><strong>Install any apps</strong></span></li>
-                <li class="flex items-start"><span class="mr-2 text-green-600">✓</span><span>Maintenance and updates included</span></li>
-            </ul>
-            <p class="text-xs text-gray-500 italic text-center">Private Nextcloud without the admin burden</p>
-        </div>
-
     </div>
 
     <div class="mt-8 max-w-3xl mx-auto">

@@ -44,7 +44,7 @@ Skylantix currently provides the following services depending on the plan you pu
 
 - **Nextcloud Personal** - File storage, sync, sharing, collaboration, and video calls for $12/month or $120/year
 - **Immich Photo Backup** - Private photo and video backup for $7/month or $70/year
-- **Storage Add-Ons** - Optional 300 GB upgrades for Nextcloud Personal and Immich
+- **Storage Add-Ons** - Optional 300 GB upgrades for Nextcloud Personal and 300 GiB upgrades for Immich
 
 Additional services such as Nextcloud Dedicated, Nextcloud Managed, and Bitwarden may be introduced later.
 
