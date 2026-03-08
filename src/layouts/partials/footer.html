@@ -1,8 +1,8 @@
-<footer class="bg-gray-50 py-12 border-t border-gray-200">
+<footer class="bg-gray-50 py-8 sm:py-12 border-t border-gray-200">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div class="flex flex-col md:flex-row justify-between space-y-8 md:space-y-0">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
             <!-- Logo and Social Media -->
-            <div class="flex-1 text-center md:text-left">
+            <div class="col-span-2 md:col-span-1 text-center md:text-left">
                 <div class="mb-4 flex justify-center md:justify-start">
                     <a href="{{ .Site.BaseURL }}" class="inline-block">
                         {{ with .Site.Params.logo }}
@@ -93,7 +93,7 @@
             </div>
 
             <!-- Column 1 -->
-            <div class="flex-1 text-center md:text-left">
+            <div class="text-left">
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900 mb-4">{{ .Site.Params.footer.column_1_title }}</h3>
                 <ul class="space-y-2">
                     {{ range .Site.Menus.footer_column_1 }}
@@ -103,7 +103,7 @@
             </div>
 
             <!-- Column 2 -->
-            <div class="flex-1 text-center md:text-left">
+            <div class="text-left">
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900 mb-4">{{ .Site.Params.footer.column_2_title }}</h3>
                 <ul class="space-y-2">
                     {{ range .Site.Menus.footer_column_2 }}
@@ -113,7 +113,7 @@
             </div>
 
             <!-- Column 3 -->
-            <div class="flex-1 text-center md:text-left">
+            <div class="text-left">
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900 mb-4">{{ .Site.Params.footer.column_3_title }}</h3>
                 <ul class="space-y-2">
                     {{ range .Site.Menus.footer_column_3 }}

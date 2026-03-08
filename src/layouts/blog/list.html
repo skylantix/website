@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="container mx-auto px-4 py-12">
     <div class="max-w-7xl mx-auto">
-        <h1 class="text-4xl font-bold mb-8">{{ .Site.Params.blog.title }}</h1>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8">{{ .Site.Params.blog.title }}</h1>
         {{ with .Site.Params.blog.subtitle }}
             <div class="text-xl text-gray-600 mb-8">{{ . }}</div>
         {{ end }}
@@ -24,7 +24,7 @@
 
             {{ $paginator := .Paginate .Pages }}
             {{ if gt $paginator.TotalPages 1 }}
-                <nav class="mt-12 flex justify-between items-center">
+                <nav class="mt-8 sm:mt-12 flex flex-col sm:flex-row justify-between items-center gap-4">
                     {{ if $paginator.HasPrev }}
                         <a href="{{ $paginator.Prev.URL }}"
                            class="inline-flex items-center px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors duration-200">

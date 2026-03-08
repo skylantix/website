@@ -4,7 +4,7 @@ description: "Privacy-first cloud hosting for Nextcloud and Immich. California-b
 ---
 
 {{< hero
-    headline="<div class='inline-flex gap-2 mb-4'><div class='inline-block bg-purple-600 text-white text-sm font-semibold px-4 py-2 rounded-full'>Launches March 23rd</div><div class='inline-block bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full'>Students: $9/mo Nextcloud</div></div><br>A Cloud that doesnt pretend to own the sky"
+    headline="<div class='inline-flex flex-wrap gap-2 mb-4'><div class='inline-block bg-purple-600 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-full'>Launches March 23rd</div><div class='inline-block bg-blue-600 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-full'>Students: $9/mo Nextcloud</div></div><br>A Cloud that doesnt pretend to own the sky"
     sub_headline="Skylantix offers privacy-first cloud hosting on owner-managed California infrastructure. Start with Nextcloud Personal or Immich Photo Backup, with dedicated tiers and Bitwarden coming soon."
     primary_button_text="Sign Up"
     primary_button_url="https://dash.skylantix.com/onboarding"
@@ -44,7 +44,7 @@ description: "Privacy-first cloud hosting for Nextcloud and Immich. California-b
     <div class="space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             <!-- Nextcloud Personal -->
-            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl shadow-lg border-2 border-blue-300 hover:shadow-xl hover:scale-105 transition-all duration-300">
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg border-2 border-blue-300 hover:shadow-xl hover:scale-105 transition-all duration-300">
                 <div class="text-center mb-6">
                     <div class="inline-block bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">STUDENT DISCOUNT AVAILABLE</div>
                     <h3 class="text-2xl font-bold text-blue-900 mb-2">Nextcloud Personal</h3>
@@ -66,7 +66,7 @@ description: "Privacy-first cloud hosting for Nextcloud and Immich. California-b
             </div>
 
             <!-- Dedicated Tier -->
-            <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl shadow-lg border-2 border-purple-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg border-2 border-purple-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
                 <div class="text-center mb-6">
                     <div class="inline-block bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">COMING SOON</div>
                     <h3 class="text-2xl font-bold text-purple-900 mb-2">Nextcloud Dedicated</h3>
@@ -86,7 +86,7 @@ description: "Privacy-first cloud hosting for Nextcloud and Immich. California-b
             </div>
 
             <!-- Managed Tier -->
-            <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl shadow-lg border-2 border-green-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
+            <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg border-2 border-green-300 hover:shadow-xl hover:scale-105 transition-all duration-300 opacity-75">
                 <div class="text-center mb-6">
                     <div class="inline-block bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">COMING SOON</div>
                     <h3 class="text-2xl font-bold text-green-900 mb-2">Nextcloud Managed</h3>
@@ -107,7 +107,7 @@ description: "Privacy-first cloud hosting for Nextcloud and Immich. California-b
         </div>
 
         <!-- Immich -->
-        <div class="bg-gradient-to-br from-emerald-50 to-lime-100 p-8 rounded-2xl shadow-lg border-2 border-emerald-300 hover:shadow-xl hover:scale-105 transition-all duration-300 xl:max-w-none">
+        <div class="bg-gradient-to-br from-emerald-50 to-lime-100 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg border-2 border-emerald-300 hover:shadow-xl hover:scale-105 transition-all duration-300 xl:max-w-none">
             <div class="flex flex-col xl:flex-row xl:items-start xl:justify-between xl:gap-10">
                 <div class="text-center xl:text-left mb-6 xl:mb-0 xl:w-1/3">
                     <h3 class="text-2xl font-bold text-emerald-900 mb-2">Immich Photo Backup</h3>
@@ -145,7 +145,7 @@ description: "Privacy-first cloud hosting for Nextcloud and Immich. California-b
     <p class="text-lg mb-6 text-white">
         Skylantix is built around personal service so you always talk to a real person.
     </p>
-    <a href="/future" class="inline-flex items-center justify-center px-8 py-4 rounded-lg font-bold transition duration-200 ease-in-out bg-white text-purple-600 hover:bg-gray-100 hover:scale-105 text-lg shadow-lg">
+    <a href="/future" class="inline-flex items-center justify-center px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-bold transition duration-200 ease-in-out bg-white text-purple-600 hover:bg-gray-100 hover:scale-105 text-base sm:text-lg shadow-lg">
         See What's Coming →
     </a>
 </div>
