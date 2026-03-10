@@ -1,0 +1,117 @@
+{{ $agent := .Site.Params.marketing_agent }}
+{{ if $agent.enable }}
+{{ $apiURL := $agent.api_url | default (getenv "HUGO_MARKETING_AGENT_URL") }}
+{{ $normalizedAPIURL := replaceRE "/+$" "" $apiURL }}
+{{ $chatURL := "" }}
+{{ if $normalizedAPIURL }}
+{{ $chatURL = printf "%s/chat" $normalizedAPIURL }}
+{{ end }}
+{{ $config := dict
+    "chatUrl" $chatURL
+    "apiUrl" $apiURL
+    "title" ($agent.title | default "Questions?")
+    "subtitle" ($agent.subtitle | default "Chat with Skylantix")
+    "welcomeTitle" ($agent.welcome_title | default "Ask about pricing, features, or launch offers.")
+    "welcomeBody" ($agent.welcome_body | default "The assistant can answer common questions and help with discounts or follow-up offers.")
+    "placeholder" ($agent.placeholder | default "Ask about plans, migration, or launch offers...")
+    "fallbackEmail" ($agent.fallback_email | default "hello@skylantix.com")
+    "fallbackCtaText" ($agent.fallback_cta_text | default "Email Us")
+    "fallbackCtaUrl" ($agent.fallback_cta_url | default "mailto:hello@skylantix.com")
+    "fallbackNote" ($agent.fallback_note | default "The chat backend is not configured yet. Use email for now.")
+    "siteName" .Site.Title
+    "suggestions" ($agent.suggestions | default (slice))
+}}
+<div id="marketing-agent-root" class="marketing-agent" data-open="false">
+    <button
+        id="marketing-agent-launcher"
+        class="marketing-agent-launcher"
+        type="button"
+        aria-controls="marketing-agent-panel"
+        aria-expanded="false"
+        aria-label="Open chat"
+    >
+        <span class="marketing-agent-launcher__badge">Chat</span>
+        <span class="marketing-agent-launcher__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10.5h8M8 14h5m5-10a9 9 0 0 0-7.83 13.44L7 21l3.96-1.38A9 9 0 1 0 18 4Z"></path>
+            </svg>
+        </span>
+    </button>
+
+    <section
+        id="marketing-agent-panel"
+        class="marketing-agent-panel"
+        aria-hidden="true"
+        hidden
+    >
+        <header class="marketing-agent-panel__header">
+            <div>
+                <p class="marketing-agent-panel__eyebrow">Skylantix Assistant</p>
+                <h2 class="marketing-agent-panel__title">{{ $agent.title | default "Questions?" }}</h2>
+                <p class="marketing-agent-panel__subtitle">{{ $agent.subtitle | default "Chat with Skylantix" }}</p>
+            </div>
+            <button
+                id="marketing-agent-close"
+                class="marketing-agent-panel__close"
+                type="button"
+                aria-label="Close chat"
+            >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"></path>
+                </svg>
+            </button>
+        </header>
+
+        <div id="marketing-agent-messages" class="marketing-agent-messages">
+            <section id="marketing-agent-welcome" class="marketing-agent-welcome">
+                <p class="marketing-agent-welcome__kicker">Privacy-first hosting</p>
+                <h3 class="marketing-agent-welcome__title">{{ $agent.welcome_title | default "Ask about pricing, features, or launch offers." }}</h3>
+                <p class="marketing-agent-welcome__body">{{ $agent.welcome_body | default "The assistant can answer common questions and help with discounts or follow-up offers." }}</p>
+
+                {{ with $agent.suggestions }}
+                <div class="marketing-agent-suggestions">
+                    {{ range . }}
+                    <button class="marketing-agent-suggestion" type="button" data-suggestion="{{ . }}">
+                        {{ . }}
+                    </button>
+                    {{ end }}
+                </div>
+                {{ end }}
+            </section>
+        </div>
+
+        <div id="marketing-agent-fallback" class="marketing-agent-fallback" hidden>
+            <p class="marketing-agent-fallback__title">Need a direct answer?</p>
+            <p class="marketing-agent-fallback__body">{{ $agent.fallback_note | default "The chat backend is not configured yet. Use email for now." }}</p>
+            <div class="marketing-agent-fallback__actions">
+                <a class="marketing-agent-fallback__link" href="mailto:{{ $agent.fallback_email | default "hello@skylantix.com" }}">
+                    {{ $agent.fallback_email | default "hello@skylantix.com" }}
+                </a>
+                <a class="marketing-agent-fallback__cta" href="{{ $agent.fallback_cta_url | default "mailto:hello@skylantix.com" }}">
+                    {{ $agent.fallback_cta_text | default "Email Us" }}
+                </a>
+            </div>
+        </div>
+
+        <form id="marketing-agent-form" class="marketing-agent-form">
+            <label class="sr-only" for="marketing-agent-input">Message</label>
+            <textarea
+                id="marketing-agent-input"
+                class="marketing-agent-form__input"
+                rows="1"
+                maxlength="2000"
+                placeholder="{{ $agent.placeholder | default "Ask about plans, migration, or launch offers..." }}"
+            ></textarea>
+            <button id="marketing-agent-send" class="marketing-agent-form__send" type="submit">
+                Send
+            </button>
+        </form>
+    </section>
+</div>
+
+<script>
+    window.marketingAgentConfig = {{ $config | jsonify | safeJS }};
+</script>
+<script src="{{ "js/vendor/marked.min.js" | relURL }}"></script>
+<script src="{{ "js/marketing-agent.js" | relURL }}"></script>
+{{ end }}

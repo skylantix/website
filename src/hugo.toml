@@ -135,7 +135,7 @@ paginatePath = "page"
         count = 20
 
       # Subscribe form section
-      [params.blog.sidebar.subscribe]
+  [params.blog.sidebar.subscribe]
         enable = true
         title = "Subscribe to Newsletter"
         description = "Get the latest posts delivered right to your inbox"
@@ -144,6 +144,24 @@ paginatePath = "page"
         buttonText = "Subscribe"
         placeholder = "Enter your email"
         disclaimer = "We respect your privacy. Unsubscribe at any time."
+
+  [params.marketing_agent]
+    enable = true
+    api_url = ""
+    title = "Questions?"
+    subtitle = "Chat with Skylantix"
+    welcome_title = "Ask about pricing, features, or launch offers."
+    welcome_body = "The assistant can answer common questions and help with discounts or follow-up offers."
+    placeholder = "Ask about plans, migration, or launch offers..."
+    fallback_email = "hello@skylantix.com"
+    fallback_cta_text = "Email Us"
+    fallback_cta_url = "mailto:hello@skylantix.com"
+    fallback_note = "The chat backend is not configured yet. Use email for now."
+    suggestions = [
+      "What plans are live today?",
+      "Do you have a student discount?",
+      "How is Skylantix different from Google Drive?"
+    ]
 
 [module]
   [module.hugoVersion]
