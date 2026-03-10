@@ -200,7 +200,7 @@
     gap: 0.75rem;
     border: 0;
     border-radius: 9999px;
-    padding: 0.85rem 1rem 0.85rem 0.9rem;
+    padding: 0.72rem 0.92rem 0.72rem 0.82rem;
     background: linear-gradient(135deg, #1d4ed8, #6d28d9);
     color: #fff;
     box-shadow: 0 22px 45px rgba(29, 78, 216, 0.3);
@@ -214,24 +214,26 @@
   }
 
   .marketing-agent-launcher__badge {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
 
   .marketing-agent-launcher__icon {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.05rem;
+    height: 2.05rem;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
   .marketing-agent-launcher__icon svg {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 1.15rem;
+    height: 1.15rem;
   }
 
   .marketing-agent-panel {
@@ -241,7 +243,7 @@
     z-index: 70;
     display: flex;
     flex-direction: column;
-    width: min(23.5rem, calc(100vw - 1.5rem));
+    width: min(47rem, calc(100vw - 1.5rem));
     max-height: min(70vh, 40rem);
     overflow: hidden;
     border: 1px solid rgba(148, 163, 184, 0.28);
@@ -413,12 +415,20 @@
     background: linear-gradient(135deg, #1d4ed8, #6d28d9);
   }
 
-  .marketing-agent-message--assistant .marketing-agent-message__bubble,
-  .marketing-agent-message--system .marketing-agent-message__bubble {
+  .marketing-agent-message--assistant .marketing-agent-message__bubble {
     color: #0f172a;
     border-bottom-left-radius: 0.4rem;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(226, 232, 240, 0.9);
+    background: linear-gradient(135deg, rgba(219, 234, 254, 0.55), rgba(237, 233, 254, 0.45));
+    border: 1px solid rgba(191, 219, 254, 0.6);
+  }
+
+  .marketing-agent-message--system .marketing-agent-message__bubble {
+    color: #475569;
+    border-bottom-left-radius: 0.4rem;
+    background: rgba(248, 250, 252, 0.92);
+    border: 1px solid rgba(226, 232, 240, 0.7);
+    font-size: 0.84rem;
+    font-style: italic;
   }
 
   .marketing-agent-message__bubble > :first-child {
@@ -449,6 +459,10 @@
     text-underline-offset: 2px;
   }
 
+  .marketing-agent-message--user .marketing-agent-message__bubble a {
+    color: rgba(255, 255, 255, 0.95);
+  }
+
   .marketing-agent-message__bubble code {
     border-radius: 0.45rem;
     padding: 0.1rem 0.35rem;
@@ -464,27 +478,75 @@
     color: #e2e8f0;
   }
 
+  .marketing-agent-message__bubble table {
+    width: 100%;
+    margin: 0.85rem 0;
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+
+  .marketing-agent-message__bubble thead {
+    background: #f1f5f9;
+  }
+
+  .marketing-agent-message__bubble th,
+  .marketing-agent-message__bubble td {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  .marketing-agent-message__bubble th {
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+
+  .marketing-agent-message__bubble tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
   .marketing-agent-status {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     align-self: flex-start;
-    border-radius: 9999px;
-    padding: 0.45rem 0.7rem;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: #334155;
-    background: rgba(226, 232, 240, 0.86);
+    border-radius: 1.15rem;
+    border-bottom-left-radius: 0.4rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4b5563;
+    background: linear-gradient(135deg, rgba(219, 234, 254, 0.55), rgba(237, 233, 254, 0.45));
+    border: 1px solid rgba(191, 219, 254, 0.6);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
   }
 
-  .marketing-agent-status__spinner {
-    width: 0.8rem;
-    height: 0.8rem;
-    border: 2px solid rgba(51, 65, 85, 0.2);
-    border-top-color: rgba(37, 99, 235, 0.9);
+  .marketing-agent-status__dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+  }
+
+  .marketing-agent-status__dot {
+    width: 0.38rem;
+    height: 0.38rem;
     border-radius: 9999px;
-    animation: marketing-agent-spin 800ms linear infinite;
+    background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+    opacity: 0.4;
+    animation: marketing-agent-dot-bounce 1.4s ease-in-out infinite;
+  }
+
+  .marketing-agent-status__dot:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .marketing-agent-status__dot:nth-child(3) {
+    animation-delay: 0.32s;
   }
 
   .marketing-agent-fallback {
@@ -602,9 +664,14 @@
     cursor: wait;
   }
 
-  @keyframes marketing-agent-spin {
-    to {
-      transform: rotate(360deg);
+  @keyframes marketing-agent-dot-bounce {
+    0%, 60%, 100% {
+      opacity: 0.4;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-0.25rem);
     }
   }
 

@@ -4,7 +4,11 @@ module.exports = {
     content: [
       "./themes/hugo-saasify-theme/layouts/**/*.html",
       "./layouts/**/*.html",
-      "./content/**/*.{html,md}"
+      "./content/**/*.{html,md}",
+      "./static/js/**/*.js"
+    ],
+    safelist: [
+      { pattern: /^marketing-agent-/ },
     ],
     theme: {
       extend: {

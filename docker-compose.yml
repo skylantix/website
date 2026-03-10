@@ -9,8 +9,23 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
+    depends_on:
+      - marketing-agent
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
+
+  marketing-agent:
+    build:
+      context: ../marketing-agent
+      dockerfile: Dockerfile
+    container_name: marketing-agent
+    restart: unless-stopped
+    env_file:
+      - ../marketing-agent/.env
+    environment:
+      SITE_CONTENT_DIR: /app/website-content
+    volumes:
+      - ../website/src/content:/app/website-content:ro
 #    networks:
 #      - ingress-net
 

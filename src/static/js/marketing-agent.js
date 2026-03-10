@@ -2,6 +2,7 @@
     "use strict";
 
     var STORAGE_KEY = "skylantix.marketingAgent.state.v1";
+    var STATE_TTL_MS = 30 * 60 * 1000;
     var MAX_STORED_MESSAGES = 24;
     var MAX_MESSAGE_LENGTH = 2000;
 
@@ -41,10 +42,18 @@
                 return { isOpen: false, sessionId: null, messages: [] };
             }
             var parsed = JSON.parse(saved);
+            var lastUpdatedAt = Number(parsed.lastUpdatedAt || 0);
+
+            if (lastUpdatedAt && Date.now() - lastUpdatedAt > STATE_TTL_MS) {
+                sessionStorage.removeItem(STORAGE_KEY);
+                return { isOpen: false, sessionId: null, messages: [] };
+            }
+
             return {
                 isOpen: Boolean(parsed.isOpen),
                 sessionId: parsed.sessionId || null,
                 messages: Array.isArray(parsed.messages) ? parsed.messages.slice(0, MAX_STORED_MESSAGES) : [],
+                lastUpdatedAt: lastUpdatedAt || Date.now(),
             };
         } catch (error) {
             return { isOpen: false, sessionId: null, messages: [] };
@@ -53,6 +62,7 @@
 
     function saveState() {
         try {
+            state.lastUpdatedAt = Date.now();
             sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (error) {
             return;
@@ -192,6 +202,12 @@
             P: true,
             PRE: true,
             STRONG: true,
+            TABLE: true,
+            TBODY: true,
+            TD: true,
+            TH: true,
+            THEAD: true,
+            TR: true,
             UL: true,
         };
 
@@ -250,13 +266,179 @@
         return template.innerHTML;
     }
 
+    function parsePipeRow(line) {
+        var trimmed = String(line || "").trim();
+        if (trimmed.charAt(0) === "|") {
+            trimmed = trimmed.slice(1);
+        }
+        if (trimmed.charAt(trimmed.length - 1) === "|") {
+            trimmed = trimmed.slice(0, -1);
+        }
+        return trimmed.split("|").map(function (cell) {
+            return cell.trim();
+        });
+    }
+
+    function isMarkdownSeparatorLine(line) {
+        var cells = parsePipeRow(line);
+        if (!cells.length) {
+            return false;
+        }
+        return cells.every(function (cell) {
+            return /^:?-{3,}:?$/.test(cell);
+        });
+    }
+
+    function looksLikePipeTableRow(line) {
+        var trimmed = String(line || "").trim();
+        if (!trimmed || trimmed.indexOf("|") === -1) {
+            return false;
+        }
+        if (/^[:|\-\s]+$/.test(trimmed)) {
+            return true;
+        }
+        return parsePipeRow(trimmed).length >= 2;
+    }
+
+    function normalizePipeTableBlock(lines) {
+        if (lines.length < 2) {
+            return lines.join("\n");
+        }
+
+        if (isMarkdownSeparatorLine(lines[1])) {
+            return lines.join("\n");
+        }
+
+        var headerCells = parsePipeRow(lines[0]);
+        if (headerCells.length < 2) {
+            return lines.join("\n");
+        }
+
+        var columnCount = headerCells.length;
+        var normalized = [
+            headerCells.join(" | "),
+            new Array(columnCount).fill("---").join(" | "),
+        ];
+
+        lines.slice(1).forEach(function (line) {
+            var cells = parsePipeRow(line);
+            while (cells.length < columnCount) {
+                cells.push("");
+            }
+            normalized.push(cells.slice(0, columnCount).join(" | "));
+        });
+
+        return normalized.join("\n");
+    }
+
+    function isBoxBorderLine(line) {
+        return /^[\s\u2500-\u257f]+$/.test(String(line || "").trim());
+    }
+
+    function looksLikeBoxTableRow(line) {
+        var trimmed = String(line || "").trim();
+        return trimmed.indexOf("│") !== -1 || trimmed.indexOf("║") !== -1;
+    }
+
+    function parseBoxRow(line) {
+        return String(line || "")
+            .trim()
+            .replace(/^[│║]\s*/, "")
+            .replace(/\s*[│║]$/, "")
+            .split(/[│║]/)
+            .map(function (cell) {
+                return cell.trim();
+            });
+    }
+
+    function normalizeBoxTableBlock(lines) {
+        var rows = lines.filter(function (line) {
+            return looksLikeBoxTableRow(line);
+        });
+
+        if (rows.length < 2) {
+            return lines.join("\n");
+        }
+
+        var headerCells = parseBoxRow(rows[0]);
+        if (headerCells.length < 2) {
+            return lines.join("\n");
+        }
+
+        var columnCount = headerCells.length;
+        var normalized = [
+            headerCells.join(" | "),
+            new Array(columnCount).fill("---").join(" | "),
+        ];
+
+        rows.slice(1).forEach(function (line) {
+            var cells = parseBoxRow(line);
+            while (cells.length < columnCount) {
+                cells.push("");
+            }
+            normalized.push(cells.slice(0, columnCount).join(" | "));
+        });
+
+        return normalized.join("\n");
+    }
+
+    function normalizeTableLikeMarkdown(text) {
+        var lines = String(text || "").split(/\r?\n/);
+        var output = [];
+        var index = 0;
+        var inFence = false;
+
+        while (index < lines.length) {
+            if (/^\s*(```|~~~)/.test(lines[index])) {
+                inFence = !inFence;
+                output.push(lines[index]);
+                index += 1;
+                continue;
+            }
+
+            if (inFence) {
+                output.push(lines[index]);
+                index += 1;
+                continue;
+            }
+
+            if (looksLikePipeTableRow(lines[index])) {
+                var pipeBlock = [];
+                while (index < lines.length && looksLikePipeTableRow(lines[index])) {
+                    pipeBlock.push(lines[index]);
+                    index += 1;
+                }
+                output.push(normalizePipeTableBlock(pipeBlock));
+                continue;
+            }
+
+            if (looksLikeBoxTableRow(lines[index]) || isBoxBorderLine(lines[index])) {
+                var boxBlock = [];
+                while (
+                    index < lines.length &&
+                    (looksLikeBoxTableRow(lines[index]) || isBoxBorderLine(lines[index]))
+                ) {
+                    boxBlock.push(lines[index]);
+                    index += 1;
+                }
+                output.push(normalizeBoxTableBlock(boxBlock));
+                continue;
+            }
+
+            output.push(lines[index]);
+            index += 1;
+        }
+
+        return output.join("\n");
+    }
+
     function renderMarkdown(text) {
-        var source = String(text || "");
-        var safeSource = source.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        var source = normalizeTableLikeMarkdown(text);
+        source = source.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
         if (typeof marked !== "undefined" && marked.parse) {
             return sanitizeRenderedHtml(
-                marked.parse(safeSource, {
+                marked.parse(source, {
                     breaks: true,
                     gfm: true,
                 })
@@ -291,16 +473,18 @@
 
         var status = document.createElement("div");
         status.className = "marketing-agent-status";
+        status.setAttribute("aria-label", text);
 
-        var spinner = document.createElement("span");
-        spinner.className = "marketing-agent-status__spinner";
-        spinner.setAttribute("aria-hidden", "true");
+        var dots = document.createElement("span");
+        dots.className = "marketing-agent-status__dots";
+        dots.setAttribute("aria-hidden", "true");
+        for (var i = 0; i < 3; i++) {
+            var dot = document.createElement("span");
+            dot.className = "marketing-agent-status__dot";
+            dots.appendChild(dot);
+        }
 
-        var label = document.createElement("span");
-        label.textContent = text;
-
-        status.appendChild(spinner);
-        status.appendChild(label);
+        status.appendChild(dots);
 
         messages.appendChild(status);
         currentStatus = status;
@@ -313,7 +497,7 @@
             return;
         }
 
-        currentStatus.lastChild.textContent = text;
+        currentStatus.setAttribute("aria-label", text);
         scrollToBottom();
     }
 

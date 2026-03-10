@@ -1,6 +1,6 @@
 {{ $agent := .Site.Params.marketing_agent }}
 {{ if $agent.enable }}
-{{ $apiURL := $agent.api_url | default (getenv "HUGO_MARKETING_AGENT_URL") }}
+{{ $apiURL := getenv "HUGO_MARKETING_AGENT_URL" | default $agent.api_url | default "/marketing-agent" }}
 {{ $normalizedAPIURL := replaceRE "/+$" "" $apiURL }}
 {{ $chatURL := "" }}
 {{ if $normalizedAPIURL }}
@@ -32,8 +32,8 @@
     >
         <span class="marketing-agent-launcher__badge">Chat</span>
         <span class="marketing-agent-launcher__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10.5h8M8 14h5m5-10a9 9 0 0 0-7.83 13.44L7 21l3.96-1.38A9 9 0 1 0 18 4Z"></path>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9.75h7.5m-7.5 3h4.5m-4.875 6.375 1.853-1.853a2.25 2.25 0 0 1 1.591-.659h5.426a2.25 2.25 0 0 0 2.25-2.25V7.5a2.25 2.25 0 0 0-2.25-2.25H7.5A2.25 2.25 0 0 0 5.25 7.5v9.375a2.25 2.25 0 0 0 2.625 2.25Z"></path>
             </svg>
         </span>
     </button>
